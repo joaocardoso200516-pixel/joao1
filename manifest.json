@@ -1,0 +1,15 @@
+{
+  "name": "Lanchonete Delivery Pro",
+  "short_name": "Lanchonete",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "icone.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

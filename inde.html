@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete Delivery Pro</title>
+    <!-- Ícone real na aba do navegador -->
+    <link rel="icon" type="image/jpeg" href="https://images.unsplash.com/photo-1550547660-d9450f859349">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TELA DE CADASTRO INICIAL -->
+    <div id="tela-cadastro" class="caixa-transparente" style="text-align: center; margin-top: 80px;">
+        <h2>🍔 Bem-vindo à Lanchonete!</h2>
+        <p>Para começar, por favor digite o seu nome:</p>
+        <input type="text" id="nome-cliente" placeholder="Seu nome completo" style="padding: 12px; width: 80%; border-radius: 8px; border: none; margin-bottom: 15px; font-size: 16px;">
+        <br>
+        <button onclick="salvarNome()" style="padding: 12px 30px; background: #ffbb3b; border: none; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 16px;">Acessar Cardápio</button>
+    </div>
+
+    <!-- TELA PRINCIPAL -->
+    <div id="tela-principal" style="display: none;">
+        
+        <!-- BOTÃO DE INSTALAÇÃO DO APP -->
+        <div id="div-instalar" style="text-align: center; margin-bottom: 20px;">
+            <button id="btn-instalar" style="background: #2ecc71; color: white; border: none; padding: 12px 25px; border-radius: 30px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);">📲 Instalar Aplicativo no Celular</button>
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <div class="menu-topo" style="text-align: center; margin-bottom: 20px;">
+            <span id="saudacao-usuario" style="color: #ffbb3b; font-weight: bold; font-size: 18px; display: block; margin-bottom: 10px;"></span>
+        </div>
+
+        <!-- CAIXA DE BOAS-VINDAS -->
+        <div class="caixa-boas-vindas">
+            <h1>olá, seja bem-vindo ao nosso delivery!</h1>
+            <h2>escolha o seu lanche ou bebida favorita abaixo.</h2>
+            <p>cardápio variado, preparado com ingredientes frescos e muita qualidade para você!</p>
+        </div>
+
+        <!-- CARDÁPIO: LANCHES -->
+        <div class="caixa-transparente">
+            <h2>🍔 Nossos Lanches</h2>
+            
+            <div class="item-cardapio">
+                <div>
+                    <h3>X-Salada Especial</h3>
+                    <p>Pão, carne artesanal, queijo, alface e tomate.</p>
+                    <p><strong>R$ 25,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('X-Salada Especial', 25)" class="btn-add">+</button>
+            </div>
+
+            <div class="item-cardapio">
+                <div>
+                    <h3>X-Bacon Duplo</h3>
+                    <p>Pão, duas carnes, muito bacon crocante e cheddar.</p>
+                    <p><strong>R$ 35,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('X-Bacon Duplo', 35)" class="btn-add">+</button>
+            </div>
+        </div>
+
+        <!-- CARDÁPIO: BEBIDAS -->
+        <div class="caixa-transparente">
+            <h2>🥤 Bebidas & Acompanhamentos</h2>
+            
+            <div class="item-cardapio">
+                <div>
+                    <h3>Coca-Cola 350ml</h3>
+                    <p>Gelada, lata bem trincando.</p>
+                    <p><strong>R$ 6,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('Coca-Cola 350ml', 6)" class="btn-add">+</button>
+            </div>
+
+            <div class="item-cardapio">
+                <div>
+                    <h3>Batata Frita Crocante</h3>
+                    <p>Porção individual com cheddar e bacon.</p>
+                    <p><strong>R$ 18,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('Batata Frita Crocante', 18)" class="btn-add">+</button>
+            </div>
+        </div>
+
+        <!-- CARRINHO -->
+        <div class="caixa-transparente">
+            <h2>🛒 Seu Carrinho</h2>
+            <p>Total de itens: <span id="quantidade">0</span></p>
+            <p><strong>Valor Total: <span id="valorTotal">R$ 0,00</span></strong></p>
+            
+            <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.2); margin: 20px 0;">
+            
+            <h3>Forma de Entrega</h3>
+            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                <input type="radio" name="tipo-entrega" value="retirada" onclick="mudarEntrega('retirada')"> Retirar no local
+            </label>
+            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                <input type="radio" name="tipo-entrega" value="delivery" onclick="mudarEntrega('delivery')"> Entrega via GPS / Endereço
+            </label>
+
+            <!-- CAMPO DE GPS -->
+            <div id="area-gps" style="display: none; margin-top: 15px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+                <button onclick="pegarLocalizacao()" style="padding: 10px 15px; background: #3498db; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">📍 Usar minha localização exata (GPS)</button>
+                <p id="status-localizacao" style="margin-top: 8px; font-size: 14px; color: #aaa;"></p>
+            </div>
+
+            <button onclick="finalizarPedido()" style="width: 100%; margin-top: 20px; padding: 15px; background: #2ecc71; color: white; border: none; font-weight: bold; border-radius: 8px; font-size: 16px; cursor: pointer;">Finalizar Pedido no WhatsApp</button>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("Service Worker registrado com sucesso!"))
+            .catch((err) => console.log("Erro ao registrar Service Worker:", err));
+        }
+
+        let totalValor = 0;
+        let qtdItens = 0;
+        let carrinhoItens = [];
+        let enderecoCliente = "";
+
+        function salvarNome() {
+            let nome = document.getElementById("nome-cliente").value;
+            if(nome.trim() === "") {
+                alert("Por favor, digite o seu nome!");
+                return;
+            }
+            localStorage.setItem("nomeCliente", nome);
+            document.getElementById("tela-cadastro").style.display = "none";
+            document.getElementById("tela-principal").style.display = "block";
+            document.getElementById("saudacao-usuario").innerText = "Olá, " + nome + "!";
+            
+            if (window.Notification && Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+        }
+
+        window.onload = function() {
+            let salvo = localStorage.getItem("nomeCliente");
+            if(salvo) {
+                document.getElementById("tela-cadastro").style.display = "none";
+                document.getElementById("tela-principal").style.display = "block";
+                document.getElementById("saudacao-usuario").innerText = "Olá, " + salvo + "!";
+            }
+        }
+
+        function adicionarItem(nome, preco) {
+            qtdItens++;
+            totalValor += preco;
+            carrinhoItens.push(nome);
+            document.getElementById("quantidade").innerText = qtdItens;
+            document.getElementById("valorTotal").innerText = "R$ " + totalValor.toFixed(2);
+        }
+
+        function mudarEntrega(tipo) {
+            let areaGps = document.getElementById("area-gps");
+            if(tipo === 'delivery') {
+                areaGps.style.display = "block";
+            } else {
+                areaGps.style.display = "none";
+                enderecoCliente = "Retirada no balcão";
+            }
+        }
+
+        function pegarLocalizacao() {
+            const status = document.getElementById("status-localizacao");
+            if (!navigator.geolocation) {
+                status.innerText = "Seu navegador não suporta GPS.";
+                return;
+            }
+            status.innerText = "Buscando localização exata...";
+            navigator.geolocation.getCurrentPosition((position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                enderecoCliente = `Lat: ${lat}, Lon: ${lon} (Google Maps: https://maps.google.com/?q=${lat},${lon})`;
+                status.innerText = "Localização obtida com sucesso! 📍";
+            }, () => {
+                status.innerText = "Não foi possível obter sua localização.";
+            });
+        }
+
+        function finalizarPedido() {
+            let nome = localStorage.getItem("nomeCliente");
+            let texto = `*Novo Pedido - Lanchonete*%0A*Cliente:* ${nome}%0A*Itens:* ${carrinhoItens.join(', ')}%0A*Total:* R$ ${totalValor.toFixed(2)}%0A*Entrega:* ${enderecoCliente}`;
+            
+            // 👉 COLOQUE O NÚMERO DO WHATSAPP DO DONO AQUI:
+            let numeroDono = "556798381864"; 
+
+            if (window.Notification && Notification.permission === "granted") {
+                new Notification("Pedido Enviado! 🍔", {
+                    body: "Seu pedido foi encaminhado para o WhatsApp da lanchonete com sucesso!",
+                    icon: "https://images.unsplash.com/photo-1550547660-d9450f859349"
+                });
+            }
+
+            window.open(`https://api.whatsapp.com/send?phone=${numeroDono}&text=${texto}`, '_blank');
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        document.getElementById('btn-instalar').addEventListener('click', async () => {
+            if (window.Notification) {
+                Notification.requestPermission();
+            }
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('Usuário aceitou a instalação');
+                }
+                deferredPrompt = null;
+            } else {
+                alert("Para instalar no celular: abra o menu do navegador (três pontinhos no canto superior) e clique em 'Adicionar à tela inicial' ou 'Instalar aplicativo'.");
+            }
+        });
+    </script>
+</body>
+</html>
